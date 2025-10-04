@@ -1,285 +1,1102 @@
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Language.AI - Translate with Precision</title>
     <link rel="icon" href="icon.jpg">
-    <link rel="stylesheet" href="index.css">
+    <style>
+        /* ===== BASE STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .icon {
+            width: 20px;
+            position: relative;
+            top: 5px;
+            right: 4px;
+        }
+
+        a {
+            color: black;
+            text-decoration: none;
+        }
+
+        button {
+            background-color: rgb(254, 33, 107);
+            border: none;
+            border-radius: 10px;
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: rgb(254, 85, 141);
+        }
+
+        /* ===== NAVIGATION ===== */
+        nav {
+            background-color: rgba(255, 192, 203, 0.24);
+            width: 90%;
+            max-width: 1200px;
+            min-height: 70px;
+            padding: 11px 20px;
+            border-radius: 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 26px auto;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-links a:hover {
+            border-bottom: 2px solid black;
+        }
+
+        .lan {
+            font-size: 20px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        select {
+            background-color: transparent;
+            border: none;
+            cursor: pointer;
+        }
+
+        select:hover {
+            border-bottom: solid 2px black;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .big-cont {
+            min-height: 100vh;
+            margin-top: 30px;
+            display: flex;
+            align-items: center;
+        }
+
+        .inner-cont {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .left-cont {
+            flex: 1 1 500px;
+        }
+
+        .left-cont h1 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .left-cont p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            color: #6c6e7f;
+        }
+
+        .rigt-cont {
+            flex: 1 1 400px;
+            min-height: 400px;
+            background-image: url(/images/hero.jpg);
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: contain;
+        }
+
+        .btns-cont {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .btns-cont button {
+            padding: 15px 25px;
+            min-width: 200px;
+        }
+
+        .btns-cont a {
+            color: #ff2e7a;
+            text-decoration: underline;
+            font-weight: 600;
+        }
+
+        .line {
+            border: 1px solid #ddd;
+            width: 100%;
+            margin: 30px 0;
+        }
+
+        .review-cont {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .img1 {
+            background-image: url(/images/avatars.jpg);
+            width: 100px;
+            height: 50px;
+            background-color: #f0f0f0;
+            border-radius: 10px;
+        }
+
+        .img2 {
+            background-image: url(/images/stars.jpg);
+            width: 120px;
+            height: 40px;
+            background-color: #f0f0f0;
+            border-radius: 10px;
+        }
+
+        /* ===== ROTATING PLAY BUTTON ===== */
+        .container {
+            position: relative;
+            width: 140px;
+            height: 140px;
+            margin: 40px auto;
+        }
+
+        .play-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 60px;
+            height: 60px;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .play-icon:hover {
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+
+        .rotating-text {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            animation: spin 10s linear infinite;
+            z-index: 1;
+        }
+
+        .rotating-text img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* ===== TRANSLATION SECTION ===== */
+        .translation-section {
+            background: #fdeaf3;
+            border-radius: 40px;
+            max-width: 1000px;
+            width: 95%;
+            padding: 40px 20px;
+            text-align: center;
+            margin: 35px auto;
+        }
+
+        .translation-section h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #18192b;
+            margin-bottom: 10px;
+        }
+
+        .translation-section p {
+            font-size: 1.1rem;
+            color: #6c6e7f;
+            margin-bottom: 30px;
+        }
+
+        .translation-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .lang-select {
+            border: solid 1px #ff2e7a;
+            border-radius: 10px;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            min-width: 220px;
+            font-size: 1rem;
+            position: relative;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+            background: white;
+        }
+
+        .lang-select:hover {
+            border: solid 2px #ff2e7a;
+        }
+
+        .lang-select select {
+            border: none;
+            background: transparent;
+            font-size: 1rem;
+            color: #ff2e7a;
+            font-weight: 500;
+            outline: none;
+            cursor: pointer;
+            margin-left: auto;
+        }
+
+        .swap-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #f81f7a;
+            padding: 0 10px;
+        }
+
+        .swap-btn img {
+            width: 20px;
+            height: 20px;
+        }
+
+        .textarea-wrapper {
+            position: relative;
+            width: 100%;
+            margin: 20px 0;
+        }
+
+        .translation-section textarea {
+            width: 100%;
+            min-height: 200px;
+            border: 1px solid #ff2e7a;
+            border-radius: 10px;
+            padding: 15px;
+            font-size: 1rem;
+            color: #6c6e7f;
+            resize: vertical;
+            background: #fff;
+            outline: none;
+            padding-bottom: 60px;
+        }
+
+        .textarea-buttons {
+            position: absolute;
+            right: 16px;
+            bottom: 16px;
+            display: flex;
+            gap: 8px;
+        }
+
+        .textarea-buttons button {
+            background: #ffe6f0;
+            border: 1px solid #ff69b4;
+            border-radius: 8px;
+            padding: 8px;
+            cursor: pointer;
+            height: 40px;
+            width: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .textarea-buttons img {
+            width: 20px;
+            height: 20px;
+        }
+
+        .translate-btn {
+            background: #ff2e7a;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            padding: 12px 24px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .a {
+            margin-top: 20px;
+        }
+
+        .a a {
+            color: #ff2e7a;
+            text-decoration: underline;
+            font-weight: 600;
+        }
+
+        .i {
+            margin-top: 18px;
+            color: #606060;
+            font-size: 1.05rem;
+        }
+
+        /* ===== FEATURES SECTION ===== */
+        .f-section {
+            max-width: 1130px;
+            margin: 60px auto;
+            background: #fff0f97d;
+            padding: 30px 20px 50px 20px;
+            text-align: center;
+        }
+
+        .f-section h1 {
+            font-size: 2.3rem;
+            font-weight: 700;
+            color: #18192b;
+            margin-bottom: 10px;
+        }
+
+        .f-section p {
+            font-size: 1.15rem;
+            color: #6c6e7f;
+            margin-bottom: 40px;
+        }
+
+        .f-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .f-card {
+            background: #fff;
+            border: 1.5px solid #e3e3e3;
+            border-radius: 16px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            text-align: left;
+            box-shadow: 0 2px 12px rgba(181, 181, 181, 0.08);
+        }
+
+        .f-img {
+            width: 100%;
+            height: 200px;
+            object-fit: contain;
+            margin-bottom: 18px;
+            align-self: center;
+        }
+
+        .f-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #18192b;
+        }
+
+        .f-card p {
+            font-size: 1rem;
+            color: #6c6e7f;
+            margin-bottom: 0;
+        }
+
+        /* ===== HOW IT WORKS SECTION ===== */
+        .section3 {
+            text-align: center;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .section3 h1 {
+            font-size: 2.3rem;
+            font-weight: 700;
+            color: #18192b;
+            margin-bottom: 10px;
+        }
+
+        .section3 p {
+            font-size: 1.15rem;
+            color: #6c6e7f;
+            margin-bottom: 40px;
+        }
+
+        .steps {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .step {
+            flex: 1 1 250px;
+            max-width: 300px;
+            text-align: center;
+        }
+
+        .step img {
+            width: 60px;
+            height: 60px;
+            margin-bottom: 15px;
+        }
+
+        .step h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #18192b;
+        }
+
+        .step p {
+            font-size: 1rem;
+            color: #6c6e7f;
+        }
+
+        .b {
+            padding: 15px 30px;
+            min-width: 180px;
+        }
+
+        /* ===== FEATURES TABLE ===== */
+        .feature-container {
+            background-color: #fff0f97d;
+            width: 100%;
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .feature-container h1 {
+            font-size: 2.3rem;
+            font-weight: 700;
+            color: #18192b;
+            margin-bottom: 10px;
+        }
+
+        .feature-container p {
+            font-size: 1.15rem;
+            color: #6c6e7f;
+            margin-bottom: 40px;
+        }
+
+        .feature-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 12px rgba(181, 181, 181, 0.08);
+        }
+
+        .feature-table th, .feature-table td {
+            border: 1px solid #ddd;
+            padding: 15px;
+            text-align: left;
+        }
+
+        .feature-table th {
+            background: #f5f5f5;
+            color: #414141;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .feature-table td {
+            font-size: 0.95rem;
+            color: #414141;
+        }
+
+        /* ===== ABOUT SECTION ===== */
+        .section4 {
+            display: flex;
+            flex-wrap: wrap;
+            background-color: #fff0f97d;
+            margin: 60px 0;
+        }
+
+        .about-us {
+            flex: 1 1 500px;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .about-us h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #18192b;
+            margin-bottom: 20px;
+        }
+
+        .about-us p {
+            font-size: 1.18rem;
+            color: #000000;
+            margin-bottom: 30px;
+            font-weight: 500;
+            line-height: 1.6;
+        }
+
+        .about-us button {
+            padding: 15px 30px;
+            width: 150px;
+        }
+
+        .img-container {
+            flex: 1 1 500px;
+            min-height: 500px;
+            background-color: #f0f0f0;
+            background-image: url(/images/about.png);
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        /* ===== FEEDBACK SECTION ===== */
+        .feedback-section {
+            background: #fdeaf3;
+            border-radius: 40px;
+            max-width: 1000px;
+            width: 95%;
+            padding: 40px 20px;
+            text-align: center;
+            margin: 35px auto;
+        }
+
+        .feedback-section h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #18192b;
+            margin-bottom: 10px;
+        }
+
+        .feedback-section p {
+            font-size: 1.1rem;
+            color: #6c6e7f;
+            margin-bottom: 30px;
+        }
+
+        .feedback-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .form-group {
+            flex: 1 1 280px;
+            text-align: left;
+        }
+
+        label {
+            font-size: 1rem;
+            color: #000000;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 15px;
+            border-radius: 9px;
+            background-color: rgb(255, 255, 255);
+            border: 1px solid #ff2e7a;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+            font-size: 1rem;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border: 2px solid #ff2e7a;
+        }
+
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .send-btn {
+            background: #ff2e7a;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin-top: 10px;
+            align-self: center;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background-color: #030032;
+            width: 100%;
+            padding: 40px 20px;
+            text-align: center;
+            color: #fff;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* ===== RESPONSIVE BREAKPOINTS ===== */
+        @media (max-width: 992px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background-color: rgba(255, 192, 203, 0.95);
+                flex-direction: column;
+                padding: 20px;
+                border-radius: 20px;
+                margin-top: 10px;
+                box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.1);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .left-cont h1 {
+                font-size: 2.2rem;
+            }
+            
+            .about-us {
+                padding: 40px 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                border-radius: 20px;
+                padding: 11px 15px;
+            }
+            
+            .lan {
+                font-size: 18px;
+            }
+            
+            .left-cont h1 {
+                font-size: 1.8rem;
+            }
+            
+            .left-cont p {
+                font-size: 1.1rem;
+            }
+            
+            .translation-controls {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .lang-select {
+                width: 100%;
+            }
+            
+            .steps {
+                gap: 30px;
+            }
+            
+            .step {
+                flex: 1 1 100%;
+                max-width: 100%;
+            }
+            
+            .about-us h1 {
+                font-size: 2rem;
+            }
+            
+            .about-us p {
+                font-size: 1rem;
+            }
+            
+            .feature-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .left-cont h1 {
+                font-size: 1.6rem;
+            }
+            
+            .btns-cont button {
+                width: 100%;
+            }
+            
+            .review-cont {
+                justify-content: center;
+                text-align: center;
+            }
+            
+            .translation-section h2,
+            .f-section h1,
+            .section3 h1,
+            .feature-container h1,
+            .about-us h1,
+            .feedback-section h2 {
+                font-size: 1.6rem;
+            }
+            
+            .translation-section p,
+            .f-section p,
+            .section3 p,
+            .feature-container p,
+            .about-us p,
+            .feedback-section p {
+                font-size: 0.95rem;
+            }
+            
+            .form-row {
+                flex-direction: column;
+            }
+            
+            .form-group {
+                flex: 1 1 100%;
+            }
+        }
+    </style>
 </head>
 <body>
     <nav>
-        <a href="" class="lan"><img src="icon.jpg" alt="" class="icon">Language.AI</a>
-        <a href="">
-            <img src="gb.jpg" alt="">
-            <select name="" id="">
-                <option value="">English</option>
-                <option value="">Arabic</option>
-                <option value="">Chinense</option>
-                <option value="">Spanish</option>
-                <option value="">Hindi</option>
-                <option value="">Bengali</option>
-                <option value="">Portugese</option>
-                <option value="">Japanese</option>
-            </select>
-        </a>
-        <a href="" class="a1">Features</a>
-        <a href="" class="a2">How it work</a>
-        <a href="" class="a3">About</a>
-        <a href="" class="a4">Watch Demo</a>
+        <a href="" class="lan"><img src="images/icon.jpg" alt="" class="icon">Language.AI</a>
+        
+        <button class="mobile-menu-btn">☰</button>
+        
+        <div class="nav-links">
+            <a href="">
+                <img src="images/gb.jpg" alt="">
+                <select name="" id="">
+                    <option value="">English</option>
+                    <option value="">Arabic</option>
+                    <option value="">Chinese</option>
+                    <option value="">Spanish</option>
+                    <option value="">Hindi</option>
+                    <option value="">Bengali</option>
+                    <option value="">Portuguese</option>
+                    <option value="">Japanese</option>
+                </select>
+            </a>
+            <a href="" class="a1">Features</a>
+            <a href="" class="a2">How it works</a>
+            <a href="" class="a3">About</a>
+            <a href="" class="a4">Watch Demo</a>
+        </div>
     </nav>
+    
     <div class="big-cont">
         <div class="inner-cont">
-
-
             <div class="left-cont">
-                <h1 style="font-size: 55px;">Empowering Global Communication and Language Mastery</h1>
-                <p style="font-size: 22px;">With Language.ai, Translate with Precision, Learn with Passion, Connect with the World.</p>
+                <h1>Empowering Global Communication and Language Mastery</h1>
+                <p>With Language.ai, Translate with Precision, Learn with Passion, Connect with the World.</p>
                 <div class="btns-cont">
                     <button>Translate your words</button>
-                    <a href="" style="margin-top: 10px; text-decoration: underline;"> Or uplaod a file</a>
+                    <a href="">Or upload a file</a>
                 </div>
-
                 <div class="line"></div>
-
                 <div class="review-cont">
                     <div class="img1"></div>
-                    <div class="img2">
-                        <h2 style="font-size: 17px; margin-top: 30px; margin-left: 30px;">from 120 reviews</h2>
-                    </div><span style="font-size: 20px; margin-top: 20px;">5.0</span><br>
+                    <div class="img2"></div>
+                    <span>5.0</span>
+                    <p>from 120 reviews</p>
                 </div>
             </div>
-
-
-
             <div class="rigt-cont"></div>
         </div>
     </div>
     
-    <!-- ...existing code... -->
     <div class="container">
-      <!-- Central Play Icon Image -->
-      <img src="play.jpg" alt="Play Icon" class="play-icon" />
-      <!-- Rotating Text Image -->
-      <div class="rotating-text">
-        <img src="circle-text.jpg" alt="Rotating Text" />
-      </div>
+        <img src="images/play.jpg" alt="Play Icon" class="play-icon" />
+        <div class="rotating-text">
+            <img src="images/circle-text.jpg" alt="Rotating Text" />
+        </div>
     </div>
-
-    <!-- Translation Section -->
+    
     <div class="translation-section">
-      <h2>Translate your words or documents</h2>
-      <p>Choose the language you want to transition into below:</p>
-      <div class="translation-controls">
-        <div class="lang-select">
-          <img src="gb.jpg" alt="English Flag" class="flag" />
-          <select>
-            <option>English</option>
-            <option>French</option>
-            <option>Spanish</option>
-            <option>Arabic</option>
-            <option>Chinese</option>
-            <option>Hindi</option>
-            <option>Bengali</option>
-            <option>Portuguese</option>
-            <option>Japanese</option>
-          </select>
+        <h2>Translate your words or documents</h2>
+        <p>Choose the language you want to transition into below:</p>
+        <div class="translation-controls">
+            <div class="lang-select">
+                <img src="images/gb.jpg" alt="English Flag" class="flag" />
+                <select>
+                    <option>English</option>
+                    <option>French</option>
+                    <option>Spanish</option>
+                    <option>Arabic</option>
+                    <option>Chinese</option>
+                    <option>Hindi</option>
+                    <option>Bengali</option>
+                    <option>Portuguese</option>
+                    <option>Japanese</option>
+                </select>
+            </div>
+            <div class="swap-btn">
+                <img src="images/swap-removebg-preview.png" alt="Swap languages">
+            </div>
+            <div class="lang-select">
+                <img src="images/images.png" alt="French Flag" class="flag" style="width: 15px; height: 15px;" />
+                <select>
+                    <option>French</option>
+                    <option>English</option>
+                    <option>Spanish</option>
+                    <option>Arabic</option>
+                    <option>Chinese</option>
+                    <option>Hindi</option>
+                    <option>Bengali</option>
+                    <option>Portuguese</option>
+                    <option>Japanese</option>
+                </select>
+            </div>
         </div>
-        <div class="swap-btn">
-          <img src="swap-removebg-preview.png" alt="">
+        <div class="textarea-wrapper">
+            <textarea placeholder="Select the language pair and type or paste the text for translation..."></textarea>
+            <div class="textarea-buttons">
+                <button class="sound-btn"><img src="images/audio-removebg-preview.png" alt="Sound" /></button>
+                <button class="mic-btn"><img src="images/mic-removebg-preview.png" alt="Mic" /></button>
+            </div>
         </div>
-        <div class="lang-select">
-          <img src="images.png" alt="French Flag" class="flag" />
-          <select>
-            <option>French</option>
-            <option>English</option>
-            <option>Spanish</option>
-            <option>Arabic</option>
-            <option>Chinese</option>
-            <option>Hindi</option>
-            <option>Bengali</option>
-            <option>Portuguese</option>
-            <option>Japanese</option>
-          </select>
+        <button class="translate-btn">Translate</button>
+        <div class="a">
+            <a href="">Or upload your document</a>
         </div>
-      </div>
-    <div class="textarea-wrapper">
-        <textarea placeholder="Select the language pair and type or paste the text for translation..."></textarea>
-        <div class="textarea-buttons">
-        <button class="sound-btn"><img src="audio-removebg-preview.png" alt="Sound" /></button>
-        <button class="mic-btn"><img src="mic-removebg-preview.png" alt="Mic" /></button>
+        <div class="i">
+            <i>Document size: Max 10MB</i>
         </div>
     </div>
-    <button class="translate-btn">Translate</button>
-    <div class="a">
-    <a href="" style="text-decoration: underline;">Or upload your document</a>
+    
+    <div class="f-section">
+        <h1>We offer an array of cutting-edge features</h1>
+        <p>At Language AI, we take pride in offering features designed to revolutionize your language experience.</p>
+        <div class="f-grid">
+            <div class="f-card">
+                <img src="images/feature1.png" alt="Feature 1" class="f-img">
+                <h3>Text-to-Speech Functionality</h3>
+                <p>Translate text content between more than 130 languages, breaking down language barriers and enabling communication across diverse linguistic landscapes.</p>
+            </div>
+            <div class="f-card">
+                <img src="images/feature2.png" alt="Feature 2" class="f-img">
+                <h3>Translation of Over 130 Languages</h3>
+                <p>Translate text content between more than 130 languages, breaking down language barriers and enabling communication across diverse linguistic landscapes.</p>
+            </div>
+            <div class="f-card">
+                <img src="images/feature3.png" alt="Feature 3" class="f-img">
+                <h3>Ability to Copy the Output and Paste Anywhere</h3>
+                <p>Ability to Copy the Output and Paste Anywhere.</p>
+            </div>
+            <div class="f-card">
+                <img src="images/feature4.png" alt="Feature 4" class="f-img">
+                <h3>Convenient Drag-and-Drop Feature for File Translation</h3>
+                <p>Streamline the translation process by simply dragging and dropping files containing text content onto the platform, eliminating the need for manual input and enhancing efficiency.</p>
+            </div>
+        </div>
     </div>
-    <div class="i">
-        <i>Document size: Max 10MB</i>
-    </div>
-    </div>
-  <div class="f-section">
-  <h1>We offer an array of cutting-edge features</h1>
-  <p>At Language AI, we take pride in offering features designed to revolutionize your language experience.</p>
-  <div class="f-grid">
-    <div class="f-card">
-      <img src="feature1.png" alt="Feature 1" class="f-img" >
-      <h3>Text-to-Speech Functionality</h3>
-      <p>Translate text content between more than 130 languages, breaking down language barriers and enabling communication across diverse linguistic landscapes.</p>
-    </div>
-    <div class="f-card">
-      <img src="feature2.png" alt="Feature 2" class="f-img1" >
-      <h3>Translation of Over 130 Languages</h3>
-      <p>Translate text content between more than 130 languages, breaking down language barriers and enabling communication across diverse linguistic landscapes.
-
-.</p>
-    </div>
-    <div class="f-card">
-      <img src="feature3.png" alt="Feature 3" class="f-img" >
-      <h3>Ability to Copy the Output and Paste Anywhere</h3>
-      <p>Ability to Copy the Output and Paste Anywhere.</p>
-    </div>
-    <div class="f-card">
-      <img src="feature4.png" alt="Feature 4" class="f-img" >
-      <h3>Convenient Drag-and-Drop Feature for File Translation</h3>
-      <p>Streamline the translation process by simply dragging and dropping files containing text content onto the platform, eliminating the need for manual input and enhancing efficiency.</p>
-    </div>
-  </div>
-</div>
-  </div>
+    
     <div class="section3">
         <h1>Get to know how it works in just three STEPS!</h1>
         <p>Kindly follow the steps below to know how the translations works perfectly</p>
         <div class="steps">
-            <div class="">
-                <img src="icon.jpg" alt="">
+            <div class="step">
+                <img src="images/icon.jpg" alt="Select">
                 <h3>Select</h3>
-                <p>Choose your desired <br> language you want to <br> translate you doc/text to.</p>
+                <p>Choose your desired language you want to translate you doc/text to.</p>
             </div>
-             <div class="">
-                <img src="icon.jpg" alt="">
+            <div class="step">
+                <img src="images/icon.jpg" alt="Paste">
                 <h3>Paste</h3>
-                <p>Paste your text document or <br> upload your document.</p>
+                <p>Paste your text document or upload your document.</p>
             </div>
-             <div class="">
-                <img src="icon.jpg" alt="">
+            <div class="step">
+                <img src="images/icon.jpg" alt="Download">
                 <h3>Download</h3>
-                <p>Download your copy in just a <br> few seconds. </p>
+                <p>Download your copy in just a few seconds.</p>
             </div>
         </div>
-        <div>
         <button class="b">Watch demo</button>
-        </div>
-      <div class="feature-container">
-      <!-- <div class="feature-image">
-        <img src="feature1.png" alt="Feature Image">
-      </div> -->
-      <div class="feature-content">
-      <h1>Our Supported Document Formats</h1>
-      <p>Below is the list of our supported document formats</p>
-      <table class="feature-table">
-        <thead>
-          <tr>
-            <th>File Type</th>
-            <th>File Extension</th>
-            <th>Description</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Plain Text</td>
-            <td>.txt</td>
-            <td>An unformatted text document.</td>
-          </tr>
-          <tr>
-            <td>Tab Separated Values</td>
-            <td>.txv, .tab</td>
-            <td>A text file format that uses tabs to separate values and newlines to separate records.</td>
-          </tr>
-          <tr>
-            <td>Comma Separated Values</td>
-            <td>.csv</td>
-            <td>A text file format that uses commas as a delimiter between values.</td>
-          </tr>
-          <tr>
-            <td>HyperText Markup Language</td>
-            <td>.html, .htm</td>
-            <td>HTML is a standard markup language used to structure web pages and content.</td>
-          </tr>
-          <tr>
-            <td>MHTML</td>
-            <td>.mthml, .mht</td>
-            <td>A web page archive file format.</td>
-          </tr>
-          <tr>
-            <td>Microsoft PowerPoint</td>
-            <td>.pptx</td>
-            <td>An XML-based file format used for PowerPoint slideshow presentations.</td>
-          </tr>
-          <tr>
-            <td>Microsoft Excel</td>
-            <td>.xlsx</td>
-            <td>An XML-based file format used for Excel spreadsheets.</td>
-          </tr>
-          <tr>
-            <td>Microsoft Word</td>
-            <td>.docx</td>
-            <td>An XML-based file format used for Word documents.</td>
-          </tr>
-          <tr>
-            <td>Microsoft Outlook	</td>
-            <td>.msg</td>
-            <td>A file format used for stored Outlook mail message objects.</td>
-          </tr>
-          <tr>
-            <td>Xml Localization Interchange</td>
-            <td>.xlf, .xliff</td>
-            <td>A standardized XML-based file format widely used in translation and localization software processing.
-</td>
-          </tr>
-        </tbody>
-      </table>
     </div>
-  </div>
-    <div class="section4">
-      <div class="about-us">
-        <h1>About</h1>
-        <p>LanguageAI  is a comprehensive language translation platform offering top-notch services in over 130 languages. Our mission is to help individuals and businesses transcend language barriers, enabling clear and effective communication across the globe. Whether you need to translate text or documents in 10 different formats, LanguageAI has you covered.</p>
-        <button>See more</button>
-      </div>
-      <div class="img-container">
-
-      </div>
-    </div>
-    <div class="feedback-section">
-      <h2>Message Us</h2>
-      <p>You have a message for us, drop it below</p>
-      <div class="translation-controls">
-        <form action="#" id="f1" >
-        <label for="" >Name<sup>*</sup></label>
-        <input type="text" placeholder="What is your name?" required>
-        </form>
-        <br>
-        <form action="#" id="f2">
-        <label for="">Email address<sup>*</sup></label>
-        <input type="email" placeholder="What is your valid email address?">
-        </form>
-      </div>
     
-    <div class="textarea-wrapper">
-        <div class="textarea-wrapper-label">
-        <label for="">Message<sup>*</sup></label>
+    <div class="feature-container">
+        <h1>Our Supported Document Formats</h1>
+        <p>Below is the list of our supported document formats</p>
+        <table class="feature-table">
+            <thead>
+                <tr>
+                    <th>File Type</th>
+                    <th>File Extension</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Plain Text</td>
+                    <td>.txt</td>
+                    <td>An unformatted text document.</td>
+                </tr>
+                <tr>
+                    <td>Tab Separated Values</td>
+                    <td>.txv, .tab</td>
+                    <td>A text file format that uses tabs to separate values and newlines to separate records.</td>
+                </tr>
+                <tr>
+                    <td>Comma Separated Values</td>
+                    <td>.csv</td>
+                    <td>A text file format that uses commas as a delimiter between values.</td>
+                </tr>
+                <tr>
+                    <td>HyperText Markup Language</td>
+                    <td>.html, .htm</td>
+                    <td>HTML is a standard markup language used to structure web pages and content.</td>
+                </tr>
+                <tr>
+                    <td>MHTML</td>
+                    <td>.mthml, .mht</td>
+                    <td>A web page archive file format.</td>
+                </tr>
+                <tr>
+                    <td>Microsoft PowerPoint</td>
+                    <td>.pptx</td>
+                    <td>An XML-based file format used for PowerPoint slideshow presentations.</td>
+                </tr>
+                <tr>
+                    <td>Microsoft Excel</td>
+                    <td>.xlsx</td>
+                    <td>An XML-based file format used for Excel spreadsheets.</td>
+                </tr>
+                <tr>
+                    <td>Microsoft Word</td>
+                    <td>.docx</td>
+                    <td>An XML-based file format used for Word documents.</td>
+                </tr>
+                <tr>
+                    <td>Microsoft Outlook</td>
+                    <td>.msg</td>
+                    <td>A file format used for stored Outlook mail message objects.</td>
+                </tr>
+                <tr>
+                    <td>Xml Localization Interchange</td>
+                    <td>.xlf, .xliff</td>
+                    <td>A standardized XML-based file format widely used in translation and localization software processing.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    
+    <div class="section4">
+        <div class="about-us">
+            <h1>About</h1>
+            <p>LanguageAI is a comprehensive language translation platform offering top-notch services in over 130 languages. Our mission is to help individuals and businesses transcend language barriers, enabling clear and effective communication across the globe. Whether you need to translate text or documents in 10 different formats, LanguageAI has you covered.</p>
+            <button>See more</button>
         </div>
-        <textarea placeholder="What is the message you have for us?"></textarea>
+        <div class="img-container"></div>
     </div>
-    <button class="send-btn">Send</button>
+    
+    <div class="feedback-section">
+        <h2>Message Us</h2>
+        <p>You have a message for us, drop it below</p>
+        <form class="feedback-form">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="name">Name<sup>*</sup></label>
+                    <input type="text" id="name" placeholder="What is your name?" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email address<sup>*</sup></label>
+                    <input type="email" id="email" placeholder="What is your valid email address?" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="message">Message<sup>*</sup></label>
+                <textarea id="message" placeholder="What is the message you have for us?" required></textarea>
+            </div>
+            <button type="submit" class="send-btn">Send</button>
+        </form>
     </div>
+    
     <footer>
-      <div class="footer-content">
-
-      </div>
+        <div class="footer-content">
+            <p>© 2023 Language.AI - All rights reserved</p>
+        </div>
     </footer>
-  </div>
-  
+    
+    <script>
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const nav = document.querySelector('nav');
+            const menuBtn = document.querySelector('.mobile-menu-btn');
+            const navLinks = document.querySelector('.nav-links');
+            
+            if (!nav.contains(event.target) && navLinks.classList.contains('active')) {
+                navLinks.classList.remove('active');
+            }
+        });
+    </script>
 </body>
 </html>
-
